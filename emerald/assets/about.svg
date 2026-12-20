@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" width="1000" height="226" role="img" aria-label="How I work: I use AI tools as a force multiplier, not as an autopilot. I build my own workflows around them: automation, testing, review loops. I read, run and revise everything before it ships. The goal is reliable products built faster, not generated demos.">
+<defs>
+  <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#07100c"/>
+    <stop offset="1" stop-color="#0b1913"/>
+  </linearGradient>
+</defs>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono","Courier New",monospace}</style>
+<polygon points="16,0 1000,0 1000,206 984,222 0,222 0,16" fill="url(#abg)" stroke="#15803d" stroke-width="1.5" stroke-opacity="0.85">
+  <animate attributeName="stroke-opacity" values="0.45;0.98;0.45" dur="4.4s" repeatCount="indefinite"/>
+</polygon>
+<text x="28" y="40" font-size="14" letter-spacing="4" font-weight="700" fill="#4ade80">// HOW I WORK</text>
+<text x="972" y="40" text-anchor="end" font-size="10.5" letter-spacing="2" fill="#64947e">PROTOCOLS: 04</text>
+<line x1="28" y1="56" x2="972" y2="56" stroke="#64947e" stroke-opacity=".35"/>
+
+<text x="28" y="96" font-size="12" fill="#64947e">01</text><text x="64" y="96" font-size="15.5" xml:space="preserve"><tspan fill="#4ade80">&gt; </tspan><tspan fill="#dcefe4">I use AI tools as a </tspan><tspan fill="#f0fff6" font-weight="700">force multiplier</tspan><tspan fill="#dcefe4">, not as an autopilot.</tspan></text><text x="28" y="128" font-size="12" fill="#64947e">02</text><text x="64" y="128" font-size="15.5" xml:space="preserve"><tspan fill="#4ade80">&gt; </tspan><tspan fill="#dcefe4">I build </tspan><tspan fill="#f0fff6" font-weight="700">my own workflows</tspan><tspan fill="#dcefe4"> around them: automation, testing, review loops.</tspan></text><text x="28" y="160" font-size="12" fill="#64947e">03</text><text x="64" y="160" font-size="15.5" xml:space="preserve"><tspan fill="#4ade80">&gt; </tspan><tspan fill="#dcefe4">I </tspan><tspan fill="#f0fff6" font-weight="700">read, run and revise</tspan><tspan fill="#dcefe4"> everything before it ships.</tspan></text><text x="28" y="192" font-size="12" fill="#64947e">04</text><text x="64" y="192" font-size="15.5" xml:space="preserve"><tspan fill="#4ade80">&gt; </tspan><tspan fill="#dcefe4">The goal is </tspan><tspan fill="#f0fff6" font-weight="700">reliable products</tspan><tspan fill="#dcefe4"> built faster, not generated demos.</tspan></text>
+
+<path d="M960 210h24" stroke="#5eead4" stroke-width="2" stroke-opacity=".75"/>
+<path d="M14 26V14h12" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-opacity=".7"/>
+</svg>
