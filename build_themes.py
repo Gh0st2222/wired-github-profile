@@ -89,7 +89,6 @@ def placeholder_stats() -> dict:
 
 
 def render_snake_placeholder(t: dict[str, str]) -> str:
-    font = up.esc(FONT_STACK)
     cells = []
     for i in range(18):
         x = 36 + i * 34
@@ -100,9 +99,9 @@ def render_snake_placeholder(t: dict[str, str]) -> str:
         )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 192" width="880" height="192" role="img" aria-label="Contribution snake placeholder - run the Update profile workflow to generate your snake">
 <rect x=".75" y=".75" width="878.5" height="190.5" rx="10" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-opacity=".9" stroke-width="1.5"/>
-<text x="440" y="54" text-anchor="middle" font-family="{font}" font-size="13" letter-spacing="3" fill="{t["accent2"]}">// CONTRIBUTION SNAKE</text>
+<text x="440" y="54" text-anchor="middle" font-family="{FONT_STACK}" font-size="13" letter-spacing="3" fill="{t["accent2"]}">// CONTRIBUTION SNAKE</text>
 {''.join(cells)}
-<text x="440" y="148" text-anchor="middle" font-family="{font}" font-size="11.5" letter-spacing="1.5" fill="{t["muted"]}">PLACEHOLDER · RUN THE UPDATE PROFILE WORKFLOW TO GENERATE YOURS</text>
+<text x="440" y="148" text-anchor="middle" font-family="{FONT_STACK}" font-size="11.5" letter-spacing="1.5" fill="{t["muted"]}">PLACEHOLDER · RUN THE UPDATE PROFILE WORKFLOW TO GENERATE YOURS</text>
 </svg>'''
 
 
