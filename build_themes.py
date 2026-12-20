@@ -52,10 +52,72 @@ def load_profile() -> dict[str, object]:
 
 
 PROFILE = load_profile()
+FORCE_PLACEHOLDERS = "--placeholders" in sys.argv
 
 
 def P(key: str) -> str:
     return str(PROFILE[key])
+
+
+def placeholder_stats() -> dict:
+    return {
+        "login": "your-github-username",
+        "name": "",
+        "created_year": str(P("since")),
+        "followers": 0,
+        "mode_label": "AWAITING FIRST SYNC",
+        "weight_label": "COMMIT-WEIGHTED",
+        "repos_scanned": 0,
+        "languages": [],
+        "total_contribs": 0,
+        "public_commits": 0,
+        "prs": 0,
+        "issues": 0,
+        "reviews": 0,
+        "private_contribs": 0,
+        "active_days": 0,
+        "total_days": 0,
+        "current_streak": 0,
+        "longest_streak": 0,
+        "peak_day_count": 0,
+        "peak_day_date": "—",
+        "weekday_totals": [0] * 7,
+        "weekly_totals": [0] * 52,
+        "oss": [],
+        "updated_at": "—",
+    }
+
+
+def render_snake_placeholder(t: dict[str, str]) -> str:
+    cells = []
+    for i in range(18):
+        x = 36 + i * 34
+        fill = t["accent"] if i == 8 else t["track"]
+        cells.append(
+            f'<rect x="{x}" y="88" width="26" height="26" rx="3" '
+            f'fill="{fill}" stroke="{t["border"]}" stroke-opacity="0.45"/>'
+        )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 192" width="880" height="192" role="img" aria-label="Contribution snake placeholder - run the Update profile workflow to generate your snake">
+<rect x=".75" y=".75" width="878.5" height="190.5" rx="10" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-opacity=".9" stroke-width="1.5"/>
+<text x="440" y="54" text-anchor="middle" font-family="{FONT_STACK}" font-size="13" letter-spacing="3" fill="{t["accent2"]}">// CONTRIBUTION SNAKE</text>
+{''.join(cells)}
+<text x="440" y="148" text-anchor="middle" font-family="{FONT_STACK}" font-size="11.5" letter-spacing="1.5" fill="{t["muted"]}">PLACEHOLDER · RUN THE UPDATE PROFILE WORKFLOW TO GENERATE YOURS</text>
+</svg>'''
+
+
+def write_placeholders(tdir: Path, theme: dict[str, str], force: bool = False) -> None:
+    assets = tdir / "assets"
+    stats = placeholder_stats()
+    files = {
+        "languages.svg": up.render_languages_svg(stats, theme),
+        "telemetry.svg": up.render_telemetry_svg(stats, theme),
+        "oss.svg": up.render_oss_svg(stats, theme),
+        "snake.svg": render_snake_placeholder(theme),
+    }
+    for name, content in files.items():
+        path = assets / name
+        if force or not path.exists():
+            path.write_text(content, encoding="utf-8")
 
 # Carefully tuned high-contrast palettes matching the original 6 themes + richer depth
 THEMES: dict[str, dict[str, str]] = {
@@ -812,7 +874,7 @@ def main() -> int:
             f"{stats['total_contribs']} contribs (1y)"
         )
     else:
-        print("WARNING: No token provided; dynamic SVGs will keep existing files or use empty state.")
+        print("INFO: No token provided; dynamic SVGs keep existing files, or get neutral placeholders if missing (use --placeholders to force).")
 
     for name, theme in THEMES.items():
         tdir = ROOT / name
@@ -834,9 +896,11 @@ def main() -> int:
         (assets / "about.svg").write_text(render_about(theme), encoding="utf-8")
         (assets / "footer.svg").write_text(render_footer(theme), encoding="utf-8")
 
-        # Write dynamic auto-updated SVGs
+        # Write dynamic auto-updated SVGs (neutral placeholders when no token)
         if stats:
             up.write_all_svgs(tdir, stats, theme)
+        else:
+            write_placeholders(tdir, theme, force=FORCE_PLACEHOLDERS)
 
         # Copy pure-stdlib auto-updater & universal GitHub Actions workflow
         shutil.copy2(ROOT / "update_profile.py", scripts / "update_profile.py")

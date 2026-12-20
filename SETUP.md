@@ -53,7 +53,11 @@ Tips:
 python build_themes.py
 ```
 
-This rewrites the static SVG panels, `README.md`, `theme.json`, the updater script and the workflow in all 6 theme folders, using your profile values.
+This rewrites the static SVG panels, `README.md`, `theme.json`, the updater script and the workflow in all 6 theme folders, using your profile values. Existing auto-updated SVGs (languages, telemetry, OSS, snake) are kept. Add `--placeholders` to reset them to neutral placeholders:
+
+```bash
+python build_themes.py --placeholders
+```
 
 ## 4. Install a theme into your profile repo
 
@@ -145,7 +149,7 @@ If you only change colors, commit `theme.json` and the workflow auto-syncs the d
 
 ## Fill the stats right away (optional)
 
-The committed SVGs already show sample data from the author. To replace them before the first workflow run, run the updater locally:
+The committed SVGs are neutral placeholders, not real stats. You can wait for the first workflow run, or fill them right away by running the updater locally:
 
 ```bash
 # macOS / Linux

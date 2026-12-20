@@ -18,9 +18,9 @@
 
 ---
 
-## Live preview
+## Preview
 
-This is the **matrix** theme, rendered from live GitHub data.
+This is the **matrix** theme. The four auto-updated panels (languages, telemetry, OSS, snake) ship as neutral placeholders. Your first workflow run fills them with your own GitHub data.
 
 <img src="matrix/assets/terminal.svg" width="100%" alt="Animated terminal card: whoami, availability, connect sequence and NAVI neofetch pane" />
 
@@ -28,15 +28,15 @@ This is the **matrix** theme, rendered from live GitHub data.
 
 <img src="matrix/assets/cards.svg" width="100%" alt="Identity and availability cards: handle, alias, role, work status and contact" />
 
-<img src="matrix/assets/languages.svg" width="100%" alt="Language matrix: commit-weighted language bars, donut distribution and scope; synced every 12 hours" />
+<img src="matrix/assets/languages.svg" width="100%" alt="Language matrix panel: language bars, donut distribution and scope; auto-filled on the first workflow run" />
 
-<img src="matrix/assets/telemetry.svg" width="100%" alt="Signal telemetry: total contributions, current streak, max streak, peak day, weekday cadence and 52-week waveform" />
+<img src="matrix/assets/telemetry.svg" width="100%" alt="Signal telemetry panel: contributions, streaks, weekday cadence and 52-week waveform; auto-filled on the first workflow run" />
 
 <img src="matrix/assets/about.svg" width="100%" alt="How I work: four short principles shown as terminal lines" />
 
-<img src="matrix/assets/oss.svg" width="100%" alt="Open-source signal: top public repositories and open-source contributions" />
+<img src="matrix/assets/oss.svg" width="100%" alt="Open-source signal panel: top public repositories and contributions; auto-filled on the first workflow run" />
 
-<img src="matrix/assets/snake.svg" width="100%" alt="Contribution snake eating the contribution graph" />
+<img src="matrix/assets/snake.svg" width="100%" alt="Contribution snake placeholder; auto-filled on the first workflow run" />
 
 <img src="matrix/assets/footer.svg" width="100%" alt="Connection stable - see you in the wired" />
 
